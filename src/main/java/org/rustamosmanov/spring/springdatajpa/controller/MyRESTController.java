@@ -50,4 +50,10 @@ public class MyRESTController {
         return employeeBD;
     }
 
+    @GetMapping("/employees/name/{name}")
+    public List<EmployeeBD> getEmployeeByName(@PathVariable("name") String name) {
+        List<EmployeeBD> employees = employeeService.findAllByName(name);
+        return employees;
+    }
+
 }

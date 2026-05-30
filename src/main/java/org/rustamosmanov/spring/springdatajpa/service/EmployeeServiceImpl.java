@@ -2,42 +2,48 @@ package org.rustamosmanov.spring.springdatajpa.service;
 
 import jakarta.transaction.Transactional;
 
-import org.rustamosmanov.spring.springdatajpa.dao.EmployeeDAO;
+import org.rustamosmanov.spring.springdatajpa.dao.EmployeeRepository;
 import org.rustamosmanov.spring.springdatajpa.entity.EmployeeBD;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
     @Autowired
-    private EmployeeDAO employeeDAO;
+    private EmployeeRepository employeeRepository;
 
     @Override
-    @Transactional
     public List<EmployeeBD> getAllEmployees() {
-        return employeeDAO.getAllEmployees();
+        return employeeRepository.findAll();
     }
 
 
     @Override
-    @Transactional
     public void saveEmployee(EmployeeBD employee) {
-        employeeDAO.saveEmployee(employee);
+        employeeRepository.save(employee);
     }
 
     @Override
-    @Transactional
     public void deleteEmployee(EmployeeBD employee) {
-        employeeDAO.deleteEmployee(employee);
+        employeeRepository.delete(employee);
     }
 
     @Override
-    @Transactional
     public EmployeeBD getEmployee(int id) {
-        return employeeDAO.getEmployee(id);
+        EmployeeBD employeeBD = null;
+        Optional<EmployeeBD> employee = employeeRepository.findById(id);
+        if (employee.isPresent()) {
+            employeeBD = employee.get();
+        }
+        return employeeBD;
+    }
+
+    public List<EmployeeBD> findAllByName(String firstName) {
+        return employeeRepository.findAllByName(firstName);
     }
 
 }

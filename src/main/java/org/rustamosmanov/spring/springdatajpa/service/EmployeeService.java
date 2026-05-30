@@ -14,4 +14,6 @@ public interface EmployeeService {
 
     public EmployeeBD getEmployee(int id);
 
+    public List<EmployeeBD> findAllByName(String firstName);
+
 }
